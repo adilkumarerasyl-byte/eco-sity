@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\TeamController;
@@ -19,6 +20,10 @@ Route::post('/volunteer', [VolunteerController::class, 'store'])->name('voluntee
 Route::get('/volunteer/thanks', [VolunteerController::class, 'thanks'])->name('volunteer.thanks');
 Route::view('/events', 'errors.404')->name('events.index');
 Route::get('/events/{event}', fn () => abort(404))->name('events.show');
+
+// Приглашения (публичный просмотр + подтверждение после входа)
+Route::get('/invite/{token}', [InvitationController::class, 'show'])->name('invites.show');
+Route::post('/invite/{token}/accept', [InvitationController::class, 'accept'])->middleware('auth')->name('invites.accept');
 
 // Аутентификация (модуль B)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -48,8 +53,8 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/join-requests/{joinRequest}/withdraw', [TeamJoinRequestController::class, 'withdraw'])->name('join-requests.withdraw');
     Route::post('/join-requests/{joinRequest}/approve', [TeamJoinRequestController::class, 'approve'])->name('join-requests.approve');
     Route::post('/join-requests/{joinRequest}/reject', [TeamJoinRequestController::class, 'reject'])->name('join-requests.reject');
-    Route::post('/teams/{team}/invitations', fn () => abort(404))->name('teams.invitations.store');
-    Route::post('/invitations/{invitation}/revoke', fn () => abort(404))->name('invitations.revoke');
+    Route::post('/teams/{team}/invitations', [InvitationController::class, 'store'])->name('teams.invitations.store');
+    Route::post('/invitations/{invitation}/revoke', [InvitationController::class, 'revoke'])->name('invitations.revoke');
     Route::get('/notifications', fn () => abort(404))->name('notifications.index');
 
     Route::middleware('admin')->group(function (): void {
