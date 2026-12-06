@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -e
+
+COMMIT_MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$COMMIT_MSG_FILE" | tr -d '\r')
+
+# Пропускаем merge-коммиты и revert-коммиты
+if [[ "$FIRST_LINE" == Merge\ * ]] || [[ "$FIRST_LINE" == Revert\ * ]]; then
+    exit 0
+fi
+
+# Запрещённые однословные/мусорные сообщения
+LOWER_MSG=$(echo "$FIRST_LINE" | tr '[:upper:]' '[:lower:]' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+case "$LOWER_MSG" in
+    fix|update|wip|123|правки|final|final2)
+        echo "Ошибка commit-msg: сообщение '$FIRST_LINE' запрещено."
+        exit 1
+        ;;
+esac
+
+# Длина первой строки <= 72 символов
+CHAR_LEN=${#FIRST_LINE}
+if [ "$CHAR_LEN" -gt 72 ]; then
+    echo "Ошибка commit-msg: первая строка превышает 72 символа ($CHAR_LEN)."
+    exit 1
+fi
+
+# Проверка формата Conventional Commits: <тип>(<область>): <описание>
+PATTERN='^(feat|fix|test|refactor|docs|style|perf|chore|build)\((auth|teams|invites|events|registrations|waitlist|notifications|audit|reports|db|site)\)!?: [^.].*[^.]$'
+# Также разрешаем описание из 1 символа без точки, но проверим отдельно
+if [[ ! "$FIRST_LINE" =~ ^(feat|fix|test|refactor|docs|style|perf|chore|build)\((auth|teams|invites|events|registrations|waitlist|notifications|audit|reports|db|site)\)!?:\ .+ ]]; then
+    echo "Ошибка commit-msg: сообщение должно соответствовать формату '<тип>(<область>): <описание>'."
+    echo "Допустимые типы: feat, fix, test, refactor, docs, style, perf, chore, build."
+    echo "Допустимые области: auth, teams, invites, events, registrations, waitlist, notifications, audit, reports, db, site."
+    exit 1
+fi
+
+if [[ "$FIRST_LINE" == *. ]]; then
+    echo "Ошибка commit-msg: описание коммита не должно заканчиваться точкой."
+    exit 1
+fi
+
+exit 0

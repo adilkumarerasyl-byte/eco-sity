@@ -1,0 +1,49 @@
+# Dependencies
+/ecocity/vendor/
+/ecocity/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+/ecocity/.env
+/ecocity/.env.*
+!/ecocity/.env.example
+
+# Laravel storage & cache
+/ecocity/storage/logs/*
+!/ecocity/storage/logs/.gitignore
+/ecocity/storage/framework/cache/*
+!/ecocity/storage/framework/cache/.gitignore
+!/ecocity/storage/framework/cache/data/
+/ecocity/storage/framework/cache/data/*
+!/ecocity/storage/framework/cache/data/.gitignore
+/ecocity/storage/framework/sessions/*
+!/ecocity/storage/framework/sessions/.gitignore
+/ecocity/storage/framework/testing/*
+!/ecocity/storage/framework/testing/.gitignore
+/ecocity/storage/framework/views/*
+!/ecocity/storage/framework/views/.gitignore
+/ecocity/storage/app/public/events/*
+!/ecocity/storage/app/public/events/.gitignore
+/ecocity/storage/*.key
+
+# Public symlinks & build artifacts
+/ecocity/public/storage
+/ecocity/public/build/
+/ecocity/public/hot
+
+# Bootstrap cache & testing
+/ecocity/bootstrap/cache/*.php
+!/ecocity/bootstrap/cache/.gitignore
+/ecocity/.phpunit.result.cache
+/ecocity/storage/pail/
+
+# IDE & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo

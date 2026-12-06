@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -e
+
+PHP_BIN=$(command -v php || true)
+if [ -z "$PHP_BIN" ] && [ -x "/c/OSPanel/modules/PHP-8.3/php.exe" ]; then
+    PHP_BIN="/c/OSPanel/modules/PHP-8.3/php.exe"
+fi
+
+SHOULD_TEST=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+    if [[ "$remote_ref" == "refs/heads/develop" ]] || [[ "$remote_ref" == "refs/heads/main" ]]; then
+        SHOULD_TEST=1
+    fi
+done
+
+if [ "$SHOULD_TEST" -eq 1 ] && [ -f "ecocity/artisan" ]; then
+    echo "pre-push: запуск php artisan test..."
+    (cd ecocity && "$PHP_BIN" artisan test)
+fi
+
+exit 0
