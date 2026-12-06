@@ -1,12 +1,15 @@
 <?php
 
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventRegistrationController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TeamJoinRequestController;
 use App\Http\Controllers\UserController;
@@ -75,7 +78,10 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/events/{event}/waitlist', [EventRegistrationController::class, 'joinWaitlist'])->name('events.waitlist');
     Route::post('/events/{event}/cancel-registration', [EventRegistrationController::class, 'cancel'])->name('events.cancel-registration');
 
-    Route::get('/notifications', fn () => abort(404))->name('notifications.index');
+    // Уведомления (модуль F)
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/{notificationId}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
 
     Route::middleware('admin')->group(function (): void {
         Route::post('/events/{event}/registrations/{registration}/exclude', [EventRegistrationController::class, 'exclude'])->name('events.exclude-team');
@@ -87,7 +93,9 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
         Route::post('/applications/{application}/approve', [ApplicationController::class, 'approve'])->name('applications.approve');
         Route::post('/applications/{application}/reject', [ApplicationController::class, 'reject'])->name('applications.reject');
-        Route::get('/reports', fn () => abort(404))->name('reports.index');
-        Route::get('/audit', fn () => abort(404))->name('audit.index');
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/events/{event}.csv', [ReportController::class, 'exportEventCsv'])->name('reports.event.csv');
+        Route::get('/reports/events/{event}', [ReportController::class, 'eventReport'])->name('reports.event');
+        Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
     });
 });
