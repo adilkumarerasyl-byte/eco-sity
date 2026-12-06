@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventRegistrationController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\TeamController;
@@ -75,7 +76,10 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/events/{event}/waitlist', [EventRegistrationController::class, 'joinWaitlist'])->name('events.waitlist');
     Route::post('/events/{event}/cancel-registration', [EventRegistrationController::class, 'cancel'])->name('events.cancel-registration');
 
-    Route::get('/notifications', fn () => abort(404))->name('notifications.index');
+    // Уведомления (модуль F)
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/{notificationId}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
 
     Route::middleware('admin')->group(function (): void {
         Route::post('/events/{event}/registrations/{registration}/exclude', [EventRegistrationController::class, 'exclude'])->name('events.exclude-team');
