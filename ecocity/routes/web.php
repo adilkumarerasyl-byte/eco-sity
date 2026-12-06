@@ -1,14 +1,22 @@
 <?php
 
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicController;
+use App\Http\Controllers\VolunteerController;
 use Illuminate\Support\Facades\Route;
 
-// Публичные маршруты (будут расширены в модуле A)
-Route::view('/', 'home')->name('home');
-Route::view('/about', 'errors.404')->name('about');
-Route::view('/volunteer', 'errors.404')->name('volunteer.show');
+// Публичные маршруты (модуль A)
+Route::get('/', [PublicController::class, 'home'])->name('home');
+Route::get('/about', [PublicController::class, 'about'])->name('about');
+Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [PublicController::class, 'robots'])->name('robots');
+Route::get('/volunteer', [VolunteerController::class, 'show'])->name('volunteer.show');
+Route::post('/volunteer', [VolunteerController::class, 'store'])->name('volunteer.store');
+Route::get('/volunteer/thanks', [VolunteerController::class, 'thanks'])->name('volunteer.thanks');
 Route::view('/events', 'errors.404')->name('events.index');
+Route::get('/events/{event}', fn () => abort(404))->name('events.show');
 
 // Аутентификация (модуль B)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -31,7 +39,9 @@ Route::middleware('auth')->group(function (): void {
 
     Route::middleware('admin')->group(function (): void {
         Route::get('/users', fn () => abort(404))->name('users.index');
-        Route::get('/applications', fn () => abort(404))->name('applications.index');
+        Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
+        Route::post('/applications/{application}/approve', [ApplicationController::class, 'approve'])->name('applications.approve');
+        Route::post('/applications/{application}/reject', [ApplicationController::class, 'reject'])->name('applications.reject');
         Route::get('/reports', fn () => abort(404))->name('reports.index');
         Route::get('/audit', fn () => abort(404))->name('audit.index');
     });
