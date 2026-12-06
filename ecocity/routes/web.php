@@ -2,13 +2,17 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
-// Публичные маршруты (будут расширены в модуле A)
-Route::view('/', 'home')->name('home');
-Route::view('/about', 'errors.404')->name('about');
+// Публичные маршруты (модуль A)
+Route::get('/', [PublicController::class, 'home'])->name('home');
+Route::get('/about', [PublicController::class, 'about'])->name('about');
+Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [PublicController::class, 'robots'])->name('robots');
 Route::view('/volunteer', 'errors.404')->name('volunteer.show');
 Route::view('/events', 'errors.404')->name('events.index');
+Route::get('/events/{event}', fn () => abort(404))->name('events.show');
 
 // Аутентификация (модуль B)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
