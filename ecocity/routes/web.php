@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
@@ -19,8 +20,19 @@ Route::get('/robots.txt', [PublicController::class, 'robots'])->name('robots');
 Route::get('/volunteer', [VolunteerController::class, 'show'])->name('volunteer.show');
 Route::post('/volunteer', [VolunteerController::class, 'store'])->name('volunteer.store');
 Route::get('/volunteer/thanks', [VolunteerController::class, 'thanks'])->name('volunteer.thanks');
-Route::view('/events', 'errors.404')->name('events.index');
-Route::get('/events/{event}', fn () => abort(404))->name('events.show');
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
+
+// Создание и редактирование мероприятий (до /events/{event}, чтобы /events/new не перехватывался)
+Route::middleware(['auth', 'admin'])->group(function (): void {
+    Route::get('/events/new', [EventController::class, 'create'])->name('events.create');
+    Route::post('/events', [EventController::class, 'store'])->name('events.store');
+    Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('events.edit');
+    Route::put('/events/{event}', [EventController::class, 'update'])->name('events.update');
+    Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('events.destroy');
+    Route::post('/events/{event}/status', [EventController::class, 'changeStatus'])->name('events.status');
+});
+
+Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
 
 // Приглашения (публичный просмотр + подтверждение после входа)
 Route::get('/invite/{token}', [InvitationController::class, 'show'])->name('invites.show');
@@ -56,9 +68,17 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/join-requests/{joinRequest}/reject', [TeamJoinRequestController::class, 'reject'])->name('join-requests.reject');
     Route::post('/teams/{team}/invitations', [InvitationController::class, 'store'])->name('teams.invitations.store');
     Route::post('/invitations/{invitation}/revoke', [InvitationController::class, 'revoke'])->name('invitations.revoke');
+
+    // Заглушки маршрутов модуля E (до следующей ветки)
+    Route::post('/events/{event}/register', fn () => abort(404))->name('events.register');
+    Route::post('/events/{event}/waitlist', fn () => abort(404))->name('events.waitlist');
+    Route::post('/events/{event}/cancel-registration', fn () => abort(404))->name('events.cancel-registration');
+
     Route::get('/notifications', fn () => abort(404))->name('notifications.index');
 
     Route::middleware('admin')->group(function (): void {
+        Route::post('/events/{event}/registrations/{registration}/exclude', fn () => abort(404))->name('events.exclude-team');
+        Route::post('/events/{event}/attendance', fn () => abort(404))->name('events.attendance');
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::get('/users/export.csv', [UserController::class, 'exportCsv'])->name('users.export');
         Route::post('/users/{user}/block', [UserController::class, 'block'])->name('users.block');
