@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventRegistrationController;
@@ -92,6 +93,6 @@ Route::middleware('auth')->group(function (): void {
         Route::post('/applications/{application}/approve', [ApplicationController::class, 'approve'])->name('applications.approve');
         Route::post('/applications/{application}/reject', [ApplicationController::class, 'reject'])->name('applications.reject');
         Route::get('/reports', fn () => abort(404))->name('reports.index');
-        Route::get('/audit', fn () => abort(404))->name('audit.index');
+        Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
     });
 });
