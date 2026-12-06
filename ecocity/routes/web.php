@@ -9,6 +9,7 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TeamJoinRequestController;
 use App\Http\Controllers\UserController;
@@ -92,7 +93,9 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
         Route::post('/applications/{application}/approve', [ApplicationController::class, 'approve'])->name('applications.approve');
         Route::post('/applications/{application}/reject', [ApplicationController::class, 'reject'])->name('applications.reject');
-        Route::get('/reports', fn () => abort(404))->name('reports.index');
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/events/{event}.csv', [ReportController::class, 'exportEventCsv'])->name('reports.event.csv');
+        Route::get('/reports/events/{event}', [ReportController::class, 'eventReport'])->name('reports.event');
         Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
     });
 });
