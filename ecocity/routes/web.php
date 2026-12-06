@@ -7,6 +7,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TeamJoinRequestController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\VolunteerController;
 use Illuminate\Support\Facades\Route;
 
@@ -58,7 +59,10 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/notifications', fn () => abort(404))->name('notifications.index');
 
     Route::middleware('admin')->group(function (): void {
-        Route::get('/users', fn () => abort(404))->name('users.index');
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::get('/users/export.csv', [UserController::class, 'exportCsv'])->name('users.export');
+        Route::post('/users/{user}/block', [UserController::class, 'block'])->name('users.block');
+        Route::post('/users/{user}/unblock', [UserController::class, 'unblock'])->name('users.unblock');
         Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
         Route::post('/applications/{application}/approve', [ApplicationController::class, 'approve'])->name('applications.approve');
         Route::post('/applications/{application}/reject', [ApplicationController::class, 'reject'])->name('applications.reject');
