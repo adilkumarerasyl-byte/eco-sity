@@ -3,6 +3,7 @@
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventRegistrationController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
@@ -69,16 +70,16 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/teams/{team}/invitations', [InvitationController::class, 'store'])->name('teams.invitations.store');
     Route::post('/invitations/{invitation}/revoke', [InvitationController::class, 'revoke'])->name('invitations.revoke');
 
-    // Заглушки маршрутов модуля E (до следующей ветки)
-    Route::post('/events/{event}/register', fn () => abort(404))->name('events.register');
-    Route::post('/events/{event}/waitlist', fn () => abort(404))->name('events.waitlist');
-    Route::post('/events/{event}/cancel-registration', fn () => abort(404))->name('events.cancel-registration');
+    // Регистрации команд на мероприятия (модуль E)
+    Route::post('/events/{event}/register', [EventRegistrationController::class, 'register'])->name('events.register');
+    Route::post('/events/{event}/waitlist', [EventRegistrationController::class, 'joinWaitlist'])->name('events.waitlist');
+    Route::post('/events/{event}/cancel-registration', [EventRegistrationController::class, 'cancel'])->name('events.cancel-registration');
 
     Route::get('/notifications', fn () => abort(404))->name('notifications.index');
 
     Route::middleware('admin')->group(function (): void {
-        Route::post('/events/{event}/registrations/{registration}/exclude', fn () => abort(404))->name('events.exclude-team');
-        Route::post('/events/{event}/attendance', fn () => abort(404))->name('events.attendance');
+        Route::post('/events/{event}/registrations/{registration}/exclude', [EventRegistrationController::class, 'exclude'])->name('events.exclude-team');
+        Route::post('/events/{event}/attendance', [EventRegistrationController::class, 'saveAttendance'])->name('events.attendance');
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::get('/users/export.csv', [UserController::class, 'exportCsv'])->name('users.export');
         Route::post('/users/{user}/block', [UserController::class, 'block'])->name('users.block');
