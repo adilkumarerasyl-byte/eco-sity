@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Экологические мероприятия — EcoCity')
 @section('meta_description', 'Список экологических мероприятий EcoCity: уборка парков, берегов водоёмов, улиц и озеленение.')
-@section('canonical', request()->query('page') == 1 ? request()->fullUrlWithoutQuery(['page']) : url()->current())
+@section('canonical', request()->query('page') == 1 ? request()->fullUrlWithoutQuery(['page']) : request()->fullUrl())
 @section('og_tags')
 <meta property="og:title" content="Экологические мероприятия — EcoCity">
 <meta property="og:description" content="Выберите экологическое мероприятие и примите участие в составе команды.">
