@@ -1,7 +1,38 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// Публичные маршруты (будут расширены в модуле A)
+Route::view('/', 'home')->name('home');
+Route::view('/about', 'errors.404')->name('about');
+Route::view('/volunteer', 'errors.404')->name('volunteer.show');
+Route::view('/events', 'errors.404')->name('events.index');
+
+// Аутентификация (модуль B)
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// Профиль (модуль B)
+Route::middleware('auth')->group(function (): void {
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/profile/password', [ProfileController::class, 'showPasswordForm'])->name('profile.password');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
+    // Заглушки именованных маршрутов для шапки до реализации модулей C–G
+    Route::get('/teams', fn () => abort(404))->name('teams.index');
+    Route::get('/teams/{team}', fn () => abort(404))->name('teams.show');
+    Route::get('/notifications', fn () => abort(404))->name('notifications.index');
+
+    Route::middleware('admin')->group(function (): void {
+        Route::get('/users', fn () => abort(404))->name('users.index');
+        Route::get('/applications', fn () => abort(404))->name('applications.index');
+        Route::get('/reports', fn () => abort(404))->name('reports.index');
+        Route::get('/audit', fn () => abort(404))->name('audit.index');
+    });
 });
