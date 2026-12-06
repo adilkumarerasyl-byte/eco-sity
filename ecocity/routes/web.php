@@ -4,6 +4,8 @@ use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\TeamController;
+use App\Http\Controllers\TeamJoinRequestController;
 use App\Http\Controllers\VolunteerController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,9 +34,22 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/profile/password', [ProfileController::class, 'showPasswordForm'])->name('profile.password');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
 
-    // Заглушки именованных маршрутов для шапки до реализации модулей C–G
-    Route::get('/teams', fn () => abort(404))->name('teams.index');
-    Route::get('/teams/{team}', fn () => abort(404))->name('teams.show');
+    // Команды и заявки (модуль C)
+    Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
+    Route::get('/teams/new', [TeamController::class, 'create'])->name('teams.create');
+    Route::post('/teams', [TeamController::class, 'store'])->name('teams.store');
+    Route::get('/teams/{team}', [TeamController::class, 'show'])->name('teams.show');
+    Route::get('/teams/{team}/edit', [TeamController::class, 'edit'])->name('teams.edit');
+    Route::put('/teams/{team}', [TeamController::class, 'update'])->name('teams.update');
+    Route::post('/teams/{team}/leave', [TeamController::class, 'leave'])->name('teams.leave');
+    Route::post('/teams/{team}/kick/{member}', [TeamController::class, 'kick'])->name('teams.kick');
+    Route::post('/teams/{team}/transfer-captaincy', [TeamController::class, 'transferCaptaincy'])->name('teams.transfer-captaincy');
+    Route::post('/teams/{team}/apply', [TeamJoinRequestController::class, 'store'])->name('teams.apply');
+    Route::post('/join-requests/{joinRequest}/withdraw', [TeamJoinRequestController::class, 'withdraw'])->name('join-requests.withdraw');
+    Route::post('/join-requests/{joinRequest}/approve', [TeamJoinRequestController::class, 'approve'])->name('join-requests.approve');
+    Route::post('/join-requests/{joinRequest}/reject', [TeamJoinRequestController::class, 'reject'])->name('join-requests.reject');
+    Route::post('/teams/{team}/invitations', fn () => abort(404))->name('teams.invitations.store');
+    Route::post('/invitations/{invitation}/revoke', fn () => abort(404))->name('invitations.revoke');
     Route::get('/notifications', fn () => abort(404))->name('notifications.index');
 
     Route::middleware('admin')->group(function (): void {
