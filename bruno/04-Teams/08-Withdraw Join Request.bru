@@ -1,0 +1,19 @@
+meta {
+  name: Withdraw Join Request
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/join-requests/{{joinRequestId}}/withdraw
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+}
