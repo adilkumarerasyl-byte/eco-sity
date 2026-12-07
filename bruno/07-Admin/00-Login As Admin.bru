@@ -1,0 +1,27 @@
+meta {
+  name: Login As Admin
+  type: http
+  seq: 0
+}
+
+post {
+  url: {{baseUrl}}/login
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  email: {{adminEmail}}
+  password: {{adminPassword}}
+}
+
+tests {
+  test("admin login succeeds", function() {
+    expect([200, 302]).to.include(res.getStatus());
+  });
+}
