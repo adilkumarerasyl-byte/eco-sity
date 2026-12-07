@@ -1,0 +1,20 @@
+meta {
+  name: Save Event Attendance
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/events/{{eventId}}/attendance
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  attended[]: 1
+}

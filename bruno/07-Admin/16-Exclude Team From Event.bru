@@ -1,0 +1,20 @@
+meta {
+  name: Exclude Team From Event
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/events/{{eventId}}/registrations/{{registrationId}}/exclude
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  reason: Команда не подтвердила участие в установленный срок
+}
