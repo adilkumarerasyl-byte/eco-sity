@@ -1,0 +1,21 @@
+meta {
+  name: Transfer Captaincy
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/teams/{{teamId}}/transfer-captaincy
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  new_captain_id: {{memberId}}
+  current_password: {{captainPassword}}
+}
