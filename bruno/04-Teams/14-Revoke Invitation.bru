@@ -1,0 +1,19 @@
+meta {
+  name: Revoke Invitation
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/invitations/{{invitationId}}/revoke
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+}
