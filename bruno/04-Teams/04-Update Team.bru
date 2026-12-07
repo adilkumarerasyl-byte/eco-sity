@@ -11,11 +11,10 @@ post {
 }
 
 headers {
-  X-XSRF-TOKEN: {{csrf_token}}
+  X-XSRF-TOKEN: {{xsrf_token}}
 }
 
 body:form-urlencoded {
-  _token: {{csrf_token}}
   _method: PUT
   name: Зелёный патруль
   description: Обновлённое описание команды.

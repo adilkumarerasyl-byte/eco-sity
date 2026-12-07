@@ -15,6 +15,6 @@ tests {
     expect(res.getStatus()).to.equal(200);
   });
   test("csrf_token extracted", function() {
-    expect(bru.getVar("csrf_token")).to.be.a("string").and.not.empty;
+    expect(bru.getVar("xsrf_token")).to.be.a("string").and.not.empty;
   });
 }

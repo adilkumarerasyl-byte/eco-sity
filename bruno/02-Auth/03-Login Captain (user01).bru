@@ -1,7 +1,7 @@
 meta {
   name: Login Captain (user01)
   type: http
-  seq: 3
+  seq: 2
 }
 
 post {
@@ -11,11 +11,10 @@ post {
 }
 
 headers {
-  X-XSRF-TOKEN: {{csrf_token}}
+  X-XSRF-TOKEN: {{xsrf_token}}
 }
 
 body:form-urlencoded {
-  _token: {{csrf_token}}
   email: {{captainEmail}}
   password: {{captainPassword}}
 }

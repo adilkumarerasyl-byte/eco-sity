@@ -11,11 +11,10 @@ post {
 }
 
 headers {
-  X-XSRF-TOKEN: {{csrf_token}}
+  X-XSRF-TOKEN: {{xsrf_token}}
 }
 
 body:form-urlencoded {
-  _token: {{csrf_token}}
   name: Тестовый Пользователь
   email: newuser.bruno@ecocity.wsk
   phone: +7 707 999 88 77

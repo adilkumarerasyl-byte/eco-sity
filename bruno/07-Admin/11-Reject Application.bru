@@ -11,10 +11,9 @@ post {
 }
 
 headers {
-  X-XSRF-TOKEN: {{csrf_token}}
+  X-XSRF-TOKEN: {{xsrf_token}}
 }
 
 body:form-urlencoded {
-  _token: {{csrf_token}}
   reason: Недостаточно информации в заявке волонтёра
 }
