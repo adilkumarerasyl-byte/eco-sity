@@ -4,6 +4,16 @@
 
 ## [Не выпущено]
 
+## [1.1.0] - 2026-12-07
+### Добавлено
+- Коллекция Bruno (`bruno/`) для всех публичных, пользовательских и административных маршрутов с окружениями `Local OSPanel` и `Artisan Serve`, метаданными папок (`folder.bru`) и автозахватом CSRF-токена.
+- Дополнительные Feature-тесты: `SeoRoutesTest`, `GuestRedirectTest`, `EventFilteringTest`, `TeamValidationTest`.
+- Памятка по работе с дампом и тестовой базой данных (`db/README.md`).
+
+### Изменено
+- `ecocity/phpunit.xml` теперь наследует `DB_HOST` из `.env`, сохраняя принудительную изоляцию на базе `ecocity_test`.
+- Обновлён дамп `db/ecocity.sql` и инструкция `expert_readme.txt`.
+
 ## [1.0.0] - 2026-12-06
 ### Добавлено
 - Расширенный набор тестов `ConfigAndAccessMapTest` (проверка `config/ecocity.php`, карты прав доступа, honeypot, отсутствие N+1).
