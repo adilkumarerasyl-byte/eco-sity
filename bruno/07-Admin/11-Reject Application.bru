@@ -1,0 +1,20 @@
+meta {
+  name: Reject Application
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/applications/{{applicationId}}/reject
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  reason: Недостаточно информации в заявке волонтёра
+}

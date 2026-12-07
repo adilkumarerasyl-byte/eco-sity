@@ -1,0 +1,17 @@
+meta {
+  name: Invite Expired (404)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/invite/{{expiredInviteToken}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("expired invite returns 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

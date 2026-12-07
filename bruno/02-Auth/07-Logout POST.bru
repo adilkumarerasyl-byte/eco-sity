@@ -1,0 +1,25 @@
+meta {
+  name: Logout POST
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/logout
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+}
+
+tests {
+  test("logout succeeds", function() {
+    expect([200, 302]).to.include(res.getStatus());
+  });
+}

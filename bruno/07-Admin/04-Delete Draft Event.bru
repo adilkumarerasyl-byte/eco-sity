@@ -1,0 +1,20 @@
+meta {
+  name: Delete Draft Event
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/events/{{eventId}}
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  _method: DELETE
+}

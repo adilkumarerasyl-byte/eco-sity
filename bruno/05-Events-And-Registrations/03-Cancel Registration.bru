@@ -1,0 +1,19 @@
+meta {
+  name: Cancel Registration
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/events/{{eventId}}/cancel-registration
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+}

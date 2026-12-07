@@ -1,0 +1,17 @@
+meta {
+  name: Event Report CSV
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/reports/events/{{eventId}}.csv
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

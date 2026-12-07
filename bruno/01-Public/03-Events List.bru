@@ -1,0 +1,25 @@
+meta {
+  name: Events List
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/events
+  body: none
+  auth: none
+}
+
+params:query {
+  ~direction: 1
+  ~status: published
+  ~search: 
+  ~free_slots: 1
+  ~sort: nearest
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,21 @@
+headers {
+  Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+}
+
+script:post-response {
+  const cookies = res.getHeader('set-cookie');
+  if (cookies) {
+    const list = Array.isArray(cookies) ? cookies : [cookies];
+    for (const c of list) {
+      const m = c.match(/XSRF-TOKEN=([^;]+)/);
+      if (m) {
+        bru.setVar('csrf_token', decodeURIComponent(m[1]));
+      }
+    }
+  }
+  const body = typeof res.getBody() === 'string' ? res.getBody() : '';
+  const tokenMatch = body.match(/name="_token"\s+value="([^"]+)"/);
+  if (tokenMatch) {
+    bru.setVar('csrf_token', tokenMatch[1]);
+  }
+}

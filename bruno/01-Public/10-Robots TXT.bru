@@ -1,0 +1,17 @@
+meta {
+  name: Robots TXT
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/robots.txt
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

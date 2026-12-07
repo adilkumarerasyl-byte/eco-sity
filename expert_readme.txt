@@ -51,6 +51,11 @@ EcoCity — Публичный сайт и платформа волонтёрс
 10) Нагрузочное тестирование (опционально):
    php artisan db:seed --class=LoadTestSeeder
 
+11) Тестирование маршрутов через Bruno:
+   Открыть папку bruno/ в приложении Bruno (Open Collection), выбрать окружение
+   "Local OSPanel" (http://ecocity.local) или "Artisan Serve" (http://127.0.0.1:8000).
+   Дамп базы данных и ER-диаграмма находятся в папке db/ (db/ecocity.sql, db/er-diagram.png).
+
 3. УЧЁТНЫЕ ДАННЫЕ ДЕМОНСТРАЦИОННЫХ ПОЛЬЗОВАТЕЛЕЙ
 - Администратор 1: admin@ecocity.wsk / adminpass
 - Администратор 2: admin2@ecocity.wsk / adminpass2

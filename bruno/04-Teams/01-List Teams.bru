@@ -1,0 +1,17 @@
+meta {
+  name: List Teams
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/teams
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Update Profile
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/profile
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  _method: PUT
+  name: Капитан Обновлённый
+  email: {{captainEmail}}
+  phone: +7 701 111 22 33
+}
+
+tests {
+  test("profile update responds", function() {
+    expect([200, 302]).to.include(res.getStatus());
+  });
+}

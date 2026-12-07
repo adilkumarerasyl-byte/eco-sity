@@ -1,0 +1,17 @@
+meta {
+  name: Logout GET (405)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/logout
+  body: none
+  auth: none
+}
+
+tests {
+  test("GET logout returns 405", function() {
+    expect(res.getStatus()).to.equal(405);
+  });
+}

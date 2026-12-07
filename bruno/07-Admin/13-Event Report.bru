@@ -1,0 +1,17 @@
+meta {
+  name: Event Report
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/reports/events/{{eventId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

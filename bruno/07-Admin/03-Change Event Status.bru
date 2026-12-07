@@ -1,0 +1,21 @@
+meta {
+  name: Change Event Status
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/events/{{eventId}}/status
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  status: published
+  comment: Публикация мероприятия через Bruno
+}

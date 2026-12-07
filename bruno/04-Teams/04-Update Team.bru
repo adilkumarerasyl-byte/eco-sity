@@ -1,0 +1,22 @@
+meta {
+  name: Update Team
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/teams/{{teamId}}
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  _method: PUT
+  name: Зелёный патруль
+  description: Обновлённое описание команды.
+}

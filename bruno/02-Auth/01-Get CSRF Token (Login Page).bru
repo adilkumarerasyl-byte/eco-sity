@@ -1,0 +1,20 @@
+meta {
+  name: Get CSRF Token (Login Page)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/login
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("csrf_token extracted", function() {
+    expect(bru.getVar("csrf_token")).to.be.a("string").and.not.empty;
+  });
+}

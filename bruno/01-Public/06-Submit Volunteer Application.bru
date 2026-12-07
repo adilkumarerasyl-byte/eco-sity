@@ -1,0 +1,33 @@
+meta {
+  name: Submit Volunteer Application
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/volunteer
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  full_name: Иванов Алексей Сергеевич
+  email: volunteer.demo@ecocity.wsk
+  phone: +7 (701) 555-44-33
+  participation_format: individual
+  direction_id: 1
+  preferred_times[]: weekends
+  comment: Готов помогать на выходных в парках города.
+  consent: 1
+}
+
+tests {
+  test("redirects or succeeds", function() {
+    expect([200, 302]).to.include(res.getStatus());
+  });
+}

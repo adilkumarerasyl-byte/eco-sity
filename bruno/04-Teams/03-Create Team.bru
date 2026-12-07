@@ -1,0 +1,21 @@
+meta {
+  name: Create Team
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/teams
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  name: Эко-Волна
+  description: Новая волонтёрская команда для уборки городских парков.
+}

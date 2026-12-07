@@ -1,0 +1,19 @@
+meta {
+  name: Create Invitation
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/teams/{{teamId}}/invitations
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+}

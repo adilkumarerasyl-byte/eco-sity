@@ -1,0 +1,19 @@
+meta {
+  name: Unblock User
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/users/{{userId}}/unblock
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+}

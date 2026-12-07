@@ -1,0 +1,19 @@
+meta {
+  name: Approve Application
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/applications/{{applicationId}}/approve
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+}

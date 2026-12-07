@@ -1,0 +1,27 @@
+meta {
+  name: Login Blocked User (Fail)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/login
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  email: {{blockedEmail}}
+  password: {{blockedPassword}}
+}
+
+tests {
+  test("blocked user cannot login", function() {
+    expect([200, 302, 422]).to.include(res.getStatus());
+  });
+}

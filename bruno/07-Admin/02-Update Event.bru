@@ -1,0 +1,30 @@
+meta {
+  name: Update Event
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/events/{{eventId}}
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  _method: PUT
+  title: Обновлённое экологическое мероприятие
+  direction_id: 1
+  description: Подробное обновлённое описание экологического мероприятия с указанием маршрута и инвентаря для всех команд.
+  starts_at: 2027-05-15T10:00
+  ends_at: 2027-05-15T14:00
+  location: Центральный парк, вход №2
+  max_participants: 60
+  registration_starts_at: 2027-04-01T09:00
+  registration_ends_at: 2027-05-14T18:00
+  version: 1
+}

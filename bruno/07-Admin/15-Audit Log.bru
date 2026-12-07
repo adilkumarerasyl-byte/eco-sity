@@ -1,0 +1,17 @@
+meta {
+  name: Audit Log
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/audit
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

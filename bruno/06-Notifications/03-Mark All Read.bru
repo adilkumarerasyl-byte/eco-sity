@@ -1,0 +1,19 @@
+meta {
+  name: Mark All Read
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/notifications/read-all
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+}

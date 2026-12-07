@@ -1,0 +1,30 @@
+meta {
+  name: Register New User
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/register
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  X-XSRF-TOKEN: {{csrf_token}}
+}
+
+body:form-urlencoded {
+  _token: {{csrf_token}}
+  name: Тестовый Пользователь
+  email: newuser.bruno@ecocity.wsk
+  phone: +7 707 999 88 77
+  password: UserPass123!
+  password_confirmation: UserPass123!
+}
+
+tests {
+  test("register responds", function() {
+    expect([200, 302]).to.include(res.getStatus());
+  });
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Applications List
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/applications
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
