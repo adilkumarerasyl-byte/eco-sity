@@ -24,3 +24,12 @@
 - `05-Events-And-Registrations` — регистрация команды на мероприятие, лист ожидания, отмена регистрации
 - `06-Notifications` — список уведомлений, отметка прочитанным
 - `07-Admin` — CRUD мероприятий, смена статуса, пользователи и CSV, блокировка, заявки волонтёров, отчёты и CSV, журнал аудита
+
+## Основные переменные окружения
+| Переменная | Описание |
+| --- | --- |
+| `baseUrl` | Базовый URL приложения (`http://ecocity.local` или `http://127.0.0.1:8000`) |
+| `csrf_token` | Заполняется автоматически скриптом в `collection.bru` |
+| `adminEmail` / `adminPassword` | Учётные данные администратора |
+| `captainEmail` / `captainPassword` | Учётные данные капитана команды |
+| `eventId`, `teamId`, `memberId`, `joinRequestId`, `invitationId`, `registrationId`, `userId`, `applicationId`, `notificationId` | Идентификаторы сущностей для параметризованных запросов |
